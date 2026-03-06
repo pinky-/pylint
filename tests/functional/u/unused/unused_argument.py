@@ -128,3 +128,15 @@ class TestClassWithInitAndNew:
 class TestClassWithOnlyNew:
     def __new__(cls, argA, argB): # [unused-argument, unused-argument]
         return object.__new__(cls)
+
+def function_raises_not_implemented(arg):
+    """This function only raises NotImplementedError"""
+    raise NotImplementedError
+
+def function_raises_value_error(arg):
+    """This function only raises ValueError"""
+    raise ValueError()
+
+def function_raises_bare(arg):
+    """This function only has a bare raise"""
+    raise # pylint: disable=misplaced-bare-raise

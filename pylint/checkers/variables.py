@@ -2932,6 +2932,10 @@ class VariablesChecker(BaseChecker):
         if name in nonlocal_names:
             return
 
+        # Don't check arguments of function which are only raising an exception.
+        if utils.is_error(node):
+            return
+
         self.add_message("unused-argument", args=name, node=stmt, confidence=confidence)
 
     def _is_exception_binding_used_in_handler(
